@@ -19,7 +19,7 @@ func Load() Config {
 
 	dsn := os.Getenv("MYSQL_DSN")
 	if dsn == "" {
-		dsn = "root:password@tcp(127.0.0.1:3306)/article?parseTime=true"
+		dsn = "root:password@tcp(127.0.0.1:3306)/article?parseTime=true&multiStatements=true"
 	}
 
 	mode := strings.ToLower(os.Getenv("GIN_MODE"))

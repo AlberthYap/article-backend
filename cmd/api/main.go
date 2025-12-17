@@ -18,6 +18,11 @@ func main() {
 	}
 	defer mysqlDB.Close()
 
+	// migrate database
+	if err := db.AutoMigrate(mysqlDB); err != nil {
+		log.Fatal(err)
+	}
+
 	repo := posts.NewRepository(mysqlDB)
 	svc := posts.NewService(repo)
 	handler := posts.NewHandler(svc)
