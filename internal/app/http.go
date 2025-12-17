@@ -24,6 +24,5 @@ func NewHTTPServer(ginMode string, postsHandler *posts.Handler) *HTTPServer {
 	r := gin.New()
 	r.Use(gin.Logger(), gin.Recovery())
 
-	postsHandler.Register(r)
 	return &HTTPServer{Engine: r}
 }

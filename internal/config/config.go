@@ -6,9 +6,10 @@ import (
 )
 
 type Config struct {
-	Port     string
-	MySQLDsn string
-	GinMode  string // debug|release|test
+	Port             string
+	MySQLDsn         string
+	GinMode          string // debug|release|test
+	CORSAllowOrigins []string
 }
 
 func Load() Config {
@@ -27,9 +28,22 @@ func Load() Config {
 		mode = "debug"
 	}
 
+	corsAllowOrigins := strings.Split(
+		getEnv("CORS_ALLOW_ORIGINS", "http://localhost:5173"),
+		",",
+	)
+
 	return Config{
-		Port:     port,
-		MySQLDsn: dsn,
-		GinMode:  mode,
+		Port:             port,
+		MySQLDsn:         dsn,
+		GinMode:          mode,
+		CORSAllowOrigins: corsAllowOrigins,
 	}
+}
+
+func getEnv(key, fallback string) string {
+	if val := os.Getenv(key); val != "" {
+		return val
+	}
+	return fallback
 }
